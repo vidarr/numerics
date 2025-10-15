@@ -5,13 +5,6 @@
  * DiffExprAD like DiffExpr but assumes a uniform grid
  */
 
-INTERNAL_Taylorize(func, dif, deg, sv, sn) := block([tay:func, x],
-  for i:1 thru deg do (
-    tay:tay + dif^i/i! * INTERNAL_DiffExpr(func, deg, sv, sn) 
-    ),
-  tay
-  );
-
 
 INTERNAL_DiffExpr(f, ndiff, sv, sn):= block([f_internal, fEqu, taylorApprox, taylorSum:0, fSum:0, dh, dhSum : 0, addFakt],
   /* array(dh, sv + sn + 1), array(f, sv + sn + 1), */
